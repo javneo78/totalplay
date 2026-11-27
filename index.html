@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redirección Totalplay</title>
+  <script>
+    function redirectToApp() {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+      // Android
+      if (/android/i.test(userAgent)) {
+        window.location.href = "https://play.google.com/store/apps/details?id=com.totalplay.app";
+        return;
+      }
+
+      // iOS
+      if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+        window.location.href = "https://apps.apple.com/mx/app/totalplay/id123456789";
+        return;
+      }
+
+      // Si no es móvil, muestra un mensaje o redirige a la web
+      window.location.href = "https://totalplay.com";
+    }
+
+    window.onload = redirectToApp;
+  </script>
+</head>
+<body>
+  <p>Redirigiendo…</p>
+</body>
+</html>
